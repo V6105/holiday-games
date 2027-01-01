@@ -1,0 +1,92 @@
+.hockey-arena {
+  display: grid;
+  gap: .65rem;
+  width: min(100%, 31rem);
+  margin-inline: auto;
+}
+
+.hockey-dashboard {
+  min-width: 0;
+  display: grid;
+  gap: .65rem;
+  padding: .72rem;
+  border: 1px solid #456786;
+  border-radius: 1rem;
+  background: linear-gradient(150deg, #24405c, #142b45 60%, #132239);
+  color: #e8f6ff;
+  box-shadow: 0 12px 26px -21px #0a1329;
+}
+
+.hockey-scoreboard { display: grid; grid-template-columns: 1fr .84fr 1fr; gap: .35rem; text-align: center; }
+.hockey-scoreboard > div { padding: .35rem; border-radius: .62rem; background: #102239; }
+.hockey-scoreboard dt { color: #bed8e9; font-size: .72rem; font-weight: 650; }
+.hockey-scoreboard dd { margin: 0; font-size: 1.45rem; line-height: 1.12; font-weight: 850; font-variant-numeric: tabular-nums; }
+.hockey-scoreboard > div:first-child dd { color: #98f1e4; }
+.hockey-scoreboard > div:last-child dd { color: #ffb6c9; }
+
+.hockey-arena .hockey-stage { width: 100%; }
+.hockey-arena .winter-cabinet[data-playing="true"] .hockey-stage { border-radius: .95rem .95rem 0 0; }
+.hockey-play-controls {
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid #426988;
+  padding: .2rem .6rem;
+}
+.hockey-play-controls button { min-height: 2.75rem; color: #d9f1ff; }
+.hockey-play-controls button:hover { background: #274662; }
+
+.hockey-stage .holiday-round-card:has(.hockey-result) {
+  max-width: 23rem;
+  padding: clamp(.8rem, 3vw, 1.4rem);
+  border-color: #77b9d2;
+  background: linear-gradient(155deg, #253d59, #13263f 78%);
+  color: #f4fbff;
+}
+.hockey-result > svg { color: #a1eaf9; }
+.hockey-result h2 { margin-top: .35rem; font-size: clamp(1.05rem, 3vw, 1.42rem); line-height: 1.15; font-weight: 800; }
+.hockey-result-score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  margin-top: .35rem;
+  padding: .24rem .8rem;
+  border-radius: .6rem;
+  background: #0c1d32;
+  font-size: 1.8rem;
+  line-height: 1.15;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+.hockey-result-score span:first-child { color: #98f1e4; }
+.hockey-result-score span:last-child { color: #ffb6c9; }
+.hockey-result .holiday-result-actions { margin-top: .7rem; }
+.hockey-result .holiday-result-actions > * { min-height: 2.5rem; justify-content: center; gap: .38rem; padding-inline: .65rem; }
+.hockey-result .holiday-result-actions button { background: #a9eafa; color: #123049; }
+.hockey-result .holiday-result-home { border-color: #7695ad; color: #e8f9ff; }
+.hockey-result .holiday-result-home:hover { background: #294d66; }
+.hockey-stage .holiday-round-card :is(a, button):focus-visible { outline: 2px solid #f9ce80; outline-offset: 2px; }
+
+@media (min-width: 48rem), (min-width: 37rem) and (orientation: landscape) {
+  .holiday-game[data-game="ice-rink-showdown"] .holiday-game-layout {
+    --rink-width: clamp(21rem, (100dvh - 8.5rem) * .8333, 38rem);
+    grid-template-columns: minmax(0, var(--rink-width)) minmax(14rem, 22rem);
+    grid-template-areas: "rink setup" "rink rules";
+    grid-template-rows: auto 1fr;
+    justify-content: center;
+    align-items: start;
+    gap: .8rem clamp(.8rem, 2.2vw, 1.5rem);
+  }
+  .holiday-game[data-game="ice-rink-showdown"] .holiday-game-layout > div,
+  .hockey-arena { display: contents; }
+  .hockey-dashboard { grid-area: setup; }
+  .hockey-arena > .winter-cabinet { grid-area: rink; }
+  .holiday-game[data-game="ice-rink-showdown"] .holiday-game-help { grid-area: rules; }
+}
+
+@media (min-width: 37rem) and (orientation: landscape) and (max-height: 540px) {
+  .holiday-game[data-game="ice-rink-showdown"] .holiday-game-layout {
+    --rink-width: clamp(12rem, (100dvh - 7rem) * .8333, 23rem);
+    grid-template-columns: minmax(0, var(--rink-width)) minmax(13rem, 18rem);
+  }
+}

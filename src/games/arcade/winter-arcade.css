@@ -1,0 +1,75 @@
+.holiday-game[data-game="reindeer-rally"] { --game-accent: #97f1cb; --game-glow: #246656; }
+.holiday-game[data-game="ice-rink-showdown"] { --game-accent: #b0ecff; --game-glow: #235f85; }
+.rally-arena { --field-ratio: 1.365; display: grid; gap: .7rem; width: min(100%, 46rem); margin-inline: auto; }
+.rally-dashboard, .rally-standings {
+  min-width: 0; display: grid; gap: .65rem; padding: .75rem; border: 1px solid #456786; border-radius: 1rem;
+  background: linear-gradient(150deg, #254757, #13283c); color: #eefaff;
+}
+.rally-dashboard .holiday-hud { margin-bottom: 0; border-color: #4a7e8c; background: #102238; color: #eefaff; }
+.rally-ice { color: #a6e9ff; }
+.rally-dashboard [role="timer"] { color: #a4f3dd; }
+.rally-modes, .rally-durations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem; }
+.rally-durations { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:is(.rally-modes, .rally-durations) button { min-height: 2.75rem; padding: .3rem; border: 1px solid #668ca2; border-radius: .65rem; background: #112238; font-size: .8rem; font-weight: 750; }
+:is(.rally-modes, .rally-durations) button[aria-pressed="true"] { background: #99efd4; border-color: #99efd4; color: #132a3b; }
+:is(.rally-modes, .rally-durations) button:disabled { opacity: .68; }
+.rally-standings h2 { font-weight: 800; }
+.rally-standings ol { display: grid; gap: .3rem; }
+.rally-standings li { display: flex; justify-content: space-between; gap: .5rem; padding: .45rem; border-radius: .55rem; background: #102238; font-size: .8rem; }
+.rally-standings li[data-player="true"] { background: #294756; font-weight: 750; }
+.rally-standings li span:first-child { display: flex; align-items: center; gap: .4rem; }
+.rally-standings li b { min-width: 1ch; color: #bad6e7; }
+.rally-standings li i { width: .55rem; height: .55rem; border-radius: 50%; }
+.rally-standings li span:last-child { font-variant-numeric: tabular-nums; }
+.winter-cabinet {
+  min-width: 0; border: 1px solid #456786; border-radius: 1rem; background: #102239;
+  box-shadow: 0 17px 32px -21px #0a1329; color: #e0effa;
+}
+.winter-cabinet:focus-visible, .winter-cabinet button:focus-visible { outline: 2px solid #ffc87c; outline-offset: 3px; }
+.winter-stage {
+  display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden;
+  border-radius: .95rem; background: #102239;
+}
+.winter-stage canvas { grid-area: 1 / 1; display: block; width: 100%; height: auto; align-self: center; }
+.winter-stage .holiday-round-card { color: #192940; }
+.winter-cabinet[data-playing="true"].has-controls .winter-stage { border-radius: .95rem .95rem 0 0; }
+.winter-controls { display: grid; gap: .4rem; padding: .48rem; border-top: 1px solid #547595; }
+.rally-controls { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; }
+.rally-controls > button:last-child { justify-content: center; color: #d6f7ff; }
+.rally-controls > button:last-child:hover { background: #294756; }
+.winter-control {
+  min-width: 0; min-height: 2.9rem; display: inline-flex; align-items: center; justify-content: center; gap: .25rem;
+  padding: .3rem .45rem; border-radius: .64rem; border: 1px solid #83dfd4; color: #d2fdf4; background: #163849;
+  font-size: .78rem; font-weight: 750; user-select: none;
+}
+.winter-controls .winter-control { touch-action: none; }
+.winter-control:active { background: #b0f3e5; color: #112238; }
+.winter-control[data-held="true"] { background: #b0f3e5; color: #112238; }
+.winter-result { display: flex; justify-content: center; flex-wrap: wrap; gap: .55rem; margin-top: .9rem; }
+@media (min-width: 52rem) and (min-height: 540px) {
+  .holiday-game[data-game="reindeer-rally"] .holiday-game-layout {
+    grid-template-columns: minmax(0, 1fr) clamp(14rem, 24vw, 20rem);
+    grid-template-areas: "track setup" "track standings" "track rules";
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+  }
+  .holiday-game[data-game="reindeer-rally"] .holiday-game-layout > div, .rally-arena { display: contents; }
+  .rally-arena > .winter-cabinet { grid-area: track; --field-ratio: 1.365; }
+  .rally-dashboard { grid-area: setup; }
+  .rally-standings { grid-area: standings; }
+  .holiday-game[data-game="reindeer-rally"] .holiday-game-help { grid-area: rules; }
+  .rally-controls { grid-template-columns: minmax(0, 7rem) auto minmax(0, 7rem) minmax(0, 7rem); justify-content: center; }
+}
+@media (max-width: 360px) {
+  .rally-controls { gap: .24rem; padding: .34rem; }
+  .rally-controls svg { width: .9rem; }
+  .rally-controls button { padding-inline: .3rem; }
+}
+@media (orientation: landscape) and (max-height: 600px) and (min-width: 520px) {
+  .rally-arena .winter-cabinet[data-playing="true"] { display: grid; grid-template-columns: minmax(0, 1fr) 7rem; align-items: center; }
+  .rally-arena .winter-stage { width: min(100%, max(11rem, calc((100dvh - 4.6rem) * 1.365))); justify-self: center; }
+  .winter-cabinet { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .winter-cabinet[data-playing="true"] .winter-stage { border-radius: .95rem; }
+  .winter-controls { border-top: 0; }
+  .rally-controls { grid-template-columns: 1fr 1fr; }
+}

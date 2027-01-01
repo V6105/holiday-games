@@ -1,0 +1,78 @@
+.holiday-game[data-game="aurora-rescue"] { --game-accent: #90e9d5; --game-glow: #3a4b80; }
+
+.aurora-layout { display: grid; gap: .75rem; width: min(100%, 52rem); margin-inline: auto; }
+.aurora-dashboard {
+  min-width: 0;
+  display: grid;
+  gap: .75rem;
+  padding: .85rem;
+  border: 1px solid #537f9b;
+  border-radius: 1rem;
+  color: #effaff;
+  background: linear-gradient(148deg, #213658, #132941 75%);
+  box-shadow: 0 16px 25px -22px #081a32;
+}
+
+.aurora-gauges, .aurora-beacons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+.aurora-gauges > div { min-width: 0; border-radius: .65rem; padding: .48rem .55rem; background: #0e2038; }
+.aurora-gauges dt { display: flex; align-items: center; gap: .25rem; font-size: .72rem; font-weight: 650; color: #c3d9ed; }
+.aurora-gauges dd { margin: .15rem 0 0; font-size: 1.24rem; font-weight: 800; color: #a4f6dc; font-variant-numeric: tabular-nums; line-height: 1; }
+.aurora-gauges dd[data-low="true"] { color: #ffcf98; }
+.aurora-dashboard h2 { display: flex; justify-content: space-between; gap: .4rem; margin-bottom: .4rem; font-size: .86rem; font-weight: 800; }
+.aurora-dashboard h2 span { color: #afe7df; }
+.aurora-beacons li { display: flex; align-items: center; gap: .35rem; min-width: 0; padding: .25rem .35rem; background: #0e2038; border-radius: .48rem; color: #e4ecf8; font-size: .72rem; }
+.aurora-beacons li > span:first-child { display: grid; flex: none; place-items: center; min-width: 1.3rem; height: 1.3rem; color: #ffd296; font-weight: 750; }
+.aurora-beacons li[data-rescued="true"] { color: #a9f5de; background: #173d49; }
+.aurora-beacons li[data-rescued="true"] > span:first-child { color: #a9f5de; }
+.aurora-contact { color: #c8dded; font-size: .78rem; }
+
+.aurora-cabinet { min-width: 0; border: 1px solid #537f9b; border-radius: 1rem; background: #11223a; box-shadow: 0 18px 32px -21px #0b1429; }
+.aurora-cabinet:focus-visible, .aurora-controls button:focus-visible { outline: 2px solid #ffe0a4; outline-offset: 2px; }
+.aurora-map { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: .94rem; overflow: hidden; }
+.aurora-map canvas { grid-area: 1 / 1; align-self: center; display: block; width: 100%; height: auto; }
+.aurora-map canvas[data-flying="true"] { cursor: crosshair; touch-action: none; }
+.aurora-cabinet:has(.aurora-controls) .aurora-map { border-radius: .94rem .94rem 0 0; }
+.aurora-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 5.2rem)) minmax(3.35rem, 5.5rem) auto;
+  justify-content: center;
+  align-items: center;
+  gap: .3rem;
+  padding: .42rem;
+  border-top: 1px solid #537f9b;
+  border-radius: 0 0 .94rem .94rem;
+}
+.aurora-controls .aurora-control, .aurora-controls > button:last-child { display: inline-flex; justify-content: center; gap: .25rem; min-width: 0; min-height: 2.75rem; color: #dcf7fa; font-size: .77rem; font-weight: 750; }
+.aurora-controls .aurora-control { align-items: center; padding: .2rem .36rem; border: 1px solid #75b8bc; border-radius: .6rem; background: #15384d; touch-action: none; user-select: none; }
+.aurora-controls .aurora-control[data-brake="true"] { color: #ffdeac; border-color: #b38c5f; }
+.aurora-controls .aurora-control:active, .aurora-controls > button:last-child:hover { background: #2d526b; }
+
+@media (min-width: 55rem), (min-width: 34rem) and (orientation: landscape) and (max-height: 33rem) {
+  .holiday-game[data-game="aurora-rescue"] .holiday-game-layout {
+    grid-template-columns: minmax(0, 1fr) clamp(14rem, 24vw, 20rem);
+    grid-template-areas: "arena flight" "arena rules";
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+  .holiday-game[data-game="aurora-rescue"] .holiday-game-layout > div, .aurora-layout { display: contents; }
+  .aurora-dashboard { grid-area: flight; }
+  .aurora-beacons { grid-template-columns: minmax(0, 1fr); }
+  .aurora-cabinet { grid-area: arena; }
+  .holiday-game[data-game="aurora-rescue"] .holiday-game-help { grid-area: rules; }
+}
+@media (min-width: 34rem) and (orientation: landscape) and (max-height: 33rem) {
+  .holiday-game[data-game="aurora-rescue"] .holiday-game-layout {
+    grid-template-columns: minmax(0, max(12rem, calc((100dvh - 8rem) * 1.64))) clamp(11.5rem, 30vw, 14rem);
+    justify-content: center;
+    gap: .65rem;
+  }
+}
+@media (max-width: 34rem), (max-width: 46rem) and (orientation: landscape) {
+  .aurora-controls .aurora-control[data-brake="false"] > span { display: none; }
+  .aurora-controls > button:last-child { padding-inline: .3rem; }
+}
+@media (max-width: 23rem) {
+  .aurora-controls { gap: .2rem; padding-inline: .25rem; }
+  .aurora-controls .aurora-control[data-brake="true"] svg { display: none; }
+  .aurora-dashboard { padding: .65rem; }
+}
