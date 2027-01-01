@@ -1,0 +1,79 @@
+.game-picker {
+  position: relative;
+  display: grid;
+  gap: .36rem;
+}
+
+.game-picker-label {
+  display: flex;
+  align-items: center;
+  gap: .38rem;
+  color: #c2e2f3;
+  font-size: .81rem;
+  font-weight: 750;
+}
+
+.game-picker-trigger {
+  display: grid;
+  width: 100%;
+  min-height: 2.9rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6rem;
+  padding: .58rem .7rem;
+  border: 1px solid #7199b5;
+  border-radius: .7rem;
+  background: #102239;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 750;
+  color: #f2fbff;
+}
+
+.game-picker-trigger svg { color: #9ee7fa; }
+.game-picker-trigger span { overflow-wrap: anywhere; }
+.game-picker-trigger span:first-child, .game-picker-options li span:first-child { grid-column: 1 / 3; }
+.game-picker-trigger:hover:not(:disabled),
+.game-picker-trigger[aria-expanded="true"] { border-color: #a3e8fb; background: #1d3852; }
+.game-picker-trigger[aria-expanded="true"] svg:last-child { transform: rotate(180deg); }
+.game-picker-trigger:focus-visible { outline: 2px solid #adf2ff; outline-offset: 2px; }
+.game-picker-trigger:disabled { opacity: .76; cursor: default; }
+
+.game-picker-options {
+  position: fixed;
+  z-index: 60;
+  display: grid;
+  gap: .24rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color-scheme: dark;
+  scrollbar-color: #668ca2 #102239;
+  scrollbar-width: thin;
+  border: 1px solid #7199b5;
+  border-radius: .75rem;
+  padding: .35rem;
+  background: #102239;
+  box-shadow: 0 16px 28px -12px #071727d9;
+}
+
+.game-picker-options li {
+  display: grid;
+  min-height: 3.15rem;
+  grid-template-columns: 1.3rem minmax(0, 1fr) 1.15rem;
+  align-items: center;
+  gap: .48rem;
+  padding: .38rem .45rem;
+  border: 1px solid transparent;
+  border-radius: .52rem;
+  color: #edfaff;
+  cursor: pointer;
+}
+
+.game-picker-options li[aria-selected="true"] { border-color: #6396ab; }
+.game-picker-options li[data-active="true"] { background: #294d66; }
+.game-picker-options li[aria-disabled="true"] { opacity: .55; cursor: default; }
+.game-picker-options li svg { color: #9fe9fa; }
+.game-picker-options li strong, .game-picker-options li small { display: block; }
+.game-picker-options li strong { font-size: .9rem; }
+.game-picker-options li small { color: #c2d8e8; font-size: .72rem; line-height: 1.25; }
+

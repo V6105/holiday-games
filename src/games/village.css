@@ -1,0 +1,113 @@
+/* The whole village fits the page: HolidayVillage picks a layout (data-layout) by width, and
+   wide and medium also shrink to the visible height (page minus its padding). */
+.village { --village-h: max(30rem, calc(100dvh - 7rem)); container-type: inline-size; margin-bottom: 1.75rem; }
+.village-frame { position: relative; isolation: isolate; overflow: hidden; border-radius: 1.15rem; background: linear-gradient(#17244f 30%, #c6d5ee 50%, #f2f7ff); color: #fff; box-shadow: 0 18px 34px -24px #14213c; }
+.village-top { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: .9rem; padding: 1rem; text-align: center; }
+.village-top nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
+.village-top nav button { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.35rem; padding: .3rem .7rem; border: 1px solid #ffffff59; border-radius: .65rem; background: #101a3b99; font-size: .82rem; font-weight: 650; }
+.village-top nav button:hover { background: #fff; color: #17244f; }
+.village-hero h1 { font-size: clamp(2rem, 5.2cqw, 3.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; text-shadow: 0 3px 14px #0f1a3da6; }
+.village-hero p { margin-top: .4rem; font-size: .95rem; color: #e9effc; text-shadow: 0 1px 6px #0f1a3dcc; }
+.village-play { display: inline-flex; align-items: center; gap: .75rem; margin-top: .85rem; padding: .7rem 1.5rem .7rem 1.2rem; border-radius: 999px; background: #d62f3e; box-shadow: 0 5px 0 #8f1826, 0 14px 24px -8px #0b1330b3; font-size: 1.1rem; font-weight: 800; text-align: left; transition: transform .15s ease, box-shadow .15s ease; }
+.village-play small { display: block; font-size: .75rem; font-weight: 650; color: #ffe3e0; }
+.village-play:hover { background: #c22836; }
+.village-play:active { transform: translateY(4px); box-shadow: 0 1px 0 #8f1826; }
+.village :is(.village-top a, .village-top button, .village-board button):focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }
+.village-countdown p { font-size: .8rem; font-weight: 650; color: #e9effc; }
+.village-countdown div { display: flex; justify-content: center; gap: .3rem; margin-top: .3rem; }
+.village-countdown span { display: grid; min-width: 2.85rem; padding: .3rem .25rem; border: 1px solid #ffffff33; border-radius: .55rem; background: #101a3bb3; text-align: center; }
+.village-countdown b { font-size: 1.15rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.village-countdown small { font-size: .7rem; color: #cdd9f2; }
+
+.village-town { position: relative; margin: -6.5rem auto 0; }
+.village-map { position: relative; }
+.village-scene { display: block; width: 100%; height: auto; overflow: visible; }
+
+.village-place { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.village-art { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .2s ease; }
+.village-place:is(:hover, :focus-visible) .village-art { transform: scale(1.06); }
+.village-sign rect { fill: #fff8ea; stroke: #5b3d3a; stroke-width: 2; }
+.village-sign text { fill: #3a2430; font-size: 16.5px; font-weight: 750; }
+.village-sign-game { visibility: hidden; }
+.village-sign-game rect { fill: #ffd166; stroke: #3a2430; stroke-width: 3; }
+.village-place:is(:hover, :focus-visible) .village-sign { visibility: hidden; }
+.village-place:is(:hover, :focus-visible) .village-sign-game { visibility: visible; }
+
+.village-board { position: relative; z-index: 3; width: min(17rem, calc(100% - 2rem)); margin: 0 auto 1rem; padding: .4rem .6rem .45rem; border: 5px solid #7a4b36; border-radius: .6rem; background: #fff8ea; color: #35242c; box-shadow: 0 8px 14px -6px #26345aa6; }
+.village-board h2 { display: flex; align-items: center; justify-content: center; gap: .3rem; font-size: .8rem; font-weight: 800; color: #8a4b12; }
+.village-board-game { display: flex; align-items: center; justify-content: space-between; font-size: .84rem; font-weight: 750; }
+.village-board-game button { display: grid; place-items: center; width: 1.75rem; height: 1.6rem; border-radius: .4rem; color: #7a4b36; }
+.village-board-game button:hover { background: #f3e0c2; }
+.village-board li { display: flex; align-items: center; gap: .35rem; padding: .05rem .3rem; border-radius: .3rem; font-size: .8rem; line-height: 1.2rem; }
+.village-board li[data-me] { background: #ffe7ab; font-weight: 700; }
+.village-board li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.village-board li b { font-variant-numeric: tabular-nums; }
+.village-board > p { padding: .1rem .3rem; text-align: center; font-size: .78rem; }
+
+/* Moving things sit on their own layers and use transform/opacity only, so the town is not redrawn. */
+.village-life { position: absolute; inset: 0; pointer-events: none; }
+.village-life > * { position: absolute; }
+.village-sleigh { position: absolute; z-index: 1; top: 21%; left: 0; width: 100%; pointer-events: none; transform: translateX(-20%); animation: village-fly 30s linear 1.5s infinite; }
+.village-sleigh svg { width: clamp(4.5rem, 12%, 8.5rem); animation: village-bob 1.7s ease-in-out infinite alternate; }
+.village-smoke { aspect-ratio: 1; transform: translate(-50%, -50%); }
+.village-smoke i { position: absolute; inset: 0; border-radius: 50%; background: #eef2fb; opacity: 0; animation: village-smoke 5.4s ease-out infinite; }
+.village-smoke i:nth-child(2) { animation-delay: 1.8s; }
+.village-smoke i:nth-child(3) { animation-delay: 3.6s; }
+.village-beam { aspect-ratio: 2; translate: 0 -50%; background: linear-gradient(90deg, #ffe9aeb3, #ffe9ae00 92%); clip-path: polygon(0 47%, 100% 12%, 100% 88%, 0 53%); transform-origin: 0 50%; animation: village-sweep 7s ease-in-out infinite alternate; }
+.village-glow { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #ffe08acc, #ffe08a00 68%); translate: -50% -50%; animation: village-glow 2.6s ease-in-out infinite alternate; }
+.village-skater { animation: village-skate 11s ease-in-out infinite; }
+.village-skater:last-child { animation-duration: 8.5s; animation-delay: -5s; }
+.village-snowfall { position: absolute; z-index: 2; inset: 0 -24px; pointer-events: none; animation: village-sway 7s ease-in-out infinite alternate; }
+.village-snowfall i { position: absolute; inset: -400px 0 0; background: radial-gradient(circle at 24px 36px, #fff 2px, transparent 2.6px), radial-gradient(circle at 198px 92px, #fffd 1.6px, transparent 2.2px), radial-gradient(circle at 110px 158px, #fff 2.3px, transparent 2.9px), radial-gradient(circle at 290px 214px, #fff 1.8px, transparent 2.4px), radial-gradient(circle at 61px 283px, #fffd 1.6px, transparent 2.2px), radial-gradient(circle at 231px 347px, #fff 2.2px, transparent 2.8px); background-size: 340px 400px; opacity: .8; animation: village-snow 17s linear infinite; }
+.village-snowfall i:nth-child(2) { background-size: 270px 400px; background-position: 95px 0; opacity: .45; animation-duration: 29s; }
+.village-snowfall i:nth-child(3) { background: radial-gradient(circle at 90px 60px, #fff 3px, transparent 4px), radial-gradient(circle at 330px 260px, #fff 3.4px, transparent 4.4px); background-size: 470px 400px; opacity: .7; animation-duration: 11s; }
+.village-play { position: relative; }
+.village-play::after { content: ''; position: absolute; inset: 0; border: 3px solid #ff8a8f; border-radius: inherit; opacity: 0; pointer-events: none; animation: village-ring 2.8s ease-out infinite; }
+/* Bulbs and stars live inside the drawing: a few small steps look smooth without redrawing it every frame. */
+.village-bulb { animation: village-blink 2.4s steps(5) infinite; }
+.village-bulb-late { animation-delay: -1.2s; }
+.village-star { animation: village-blink 4.8s steps(5) infinite; }
+.village[data-still] *, .village[data-still] *::after { animation-play-state: paused; }
+@keyframes village-snow { to { transform: translateY(400px); } }
+@keyframes village-sway { from { transform: translateX(-16px); } to { transform: translateX(16px); } }
+@keyframes village-smoke { 0% { transform: scale(.5); opacity: 0; } 18% { opacity: .7; } 100% { transform: translate(150%, -420%) scale(2.2); opacity: 0; } }
+@keyframes village-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes village-fly { 0% { transform: translateX(-20%); } 70%, 100% { transform: translateX(104%); } }
+@keyframes village-bob { from { transform: translateY(5px) rotate(-3deg); } to { transform: translateY(-7px) rotate(1.5deg); } }
+@keyframes village-sweep { from { transform: rotate(-17deg); } to { transform: rotate(7deg); } }
+@keyframes village-glow { from { opacity: .3; transform: scale(.75); } to { opacity: .95; transform: scale(1.1); } }
+@keyframes village-skate { 0%, 100% { transform: translateX(-175%); } 46% { transform: translateX(175%); } 50% { transform: translateX(175%) scaleX(-1); } 96% { transform: translateX(-175%) scaleX(-1); } }
+@keyframes village-ring { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.12, 1.3); } }
+
+/* Wide and medium: the heading sits in the sky, and the town shrinks to the visible height. */
+.village:not([data-layout="phone"]) .village-top { position: absolute; inset: 0 0 auto; grid-template-columns: 1fr auto 1fr; align-items: start; pointer-events: none; }
+.village:not([data-layout="phone"]) .village-top > * { pointer-events: auto; }
+.village:not([data-layout="phone"]) .village-countdown { justify-self: start; }
+.village:not([data-layout="phone"]) .village-countdown p { text-align: left; }
+.village:not([data-layout="phone"]) .village-top nav { grid-column: 3; grid-row: 1; justify-self: end; }
+.village:not([data-layout="phone"]) .village-hero { grid-column: 2; grid-row: 1; }
+
+.village[data-layout="wide"] .village-town { width: min(100%, calc(var(--village-h) * 1280 / 740)); margin-top: 0; }
+.village[data-layout="wide"] .village-top { padding: 1.1rem; }
+.village[data-layout="wide"] .village-board { position: absolute; left: 50%; top: 70.5%; width: 14.75rem; margin: 0; transform: translateX(-50%); }
+
+.village[data-layout="medium"] .village-town { width: min(100%, calc((var(--village-h) - 4.8rem) * 960 / 700)); margin-top: 0; }
+.village[data-layout="medium"] .village-top nav { flex-direction: column; }
+.village[data-layout="medium"] .village-hero h1 { font-size: 2.2rem; }
+.village[data-layout="medium"] .village-hero p { margin-top: .15rem; }
+.village[data-layout="medium"] .village-play { margin-top: .5rem; padding: .5rem 1.4rem .5rem 1.1rem; }
+.village[data-layout="medium"] .village-board { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 .9rem; width: calc(100% - 1.5rem); margin-bottom: .6rem; padding: .15rem .6rem; border-width: 3px; }
+.village[data-layout="medium"] .village-board-game { width: 11.5rem; }
+.village[data-layout="medium"] .village-board ol { display: flex; gap: .5rem; width: 100%; }
+.village[data-layout="medium"] .village-board li { flex: 1; min-width: 0; }
+
+/* Big screens: the heading, countdown, buttons and score board grow with the town. */
+@media (min-height: 54rem) {
+  @container (min-width: 96rem) {
+    .village-top, .village-board { zoom: 1.25; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .village *, .village *::after { animation: none !important; transition: none !important; }
+  .village-sleigh { transform: translateX(24%); }
+}
